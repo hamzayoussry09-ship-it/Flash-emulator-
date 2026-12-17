@@ -1,22 +1,16 @@
-# Flash Emulator Android
+# Flash Emulator for Android
 
-مشروع أولي لتطبيق Android يشغّل ألعاب SWF باستخدام Ruffle داخل WebView.
+تطبيق Android تجريبي لتشغيل ملفات SWF محلياً باستخدام Ruffle داخل WebView.
 
-## الحالة الحالية
-- واجهة Android أصلية بسيطة.
-- اختيار ملف SWF من الهاتف.
-- شاشة تشغيل WebView.
-- مجلد مخصص لإضافة ملفات Ruffle محلياً.
-- أزرار لمس تجريبية قابلة للتطوير.
+## الحالة
 
-**مهم:** هذا إصدار تأسيسي وليس APK جاهزاً. يجب إضافة ملفات Ruffle Web إلى `app/src/main/assets/ruffle/` قبل تشغيل ألعاب SWF. لا توجد ملفات Ruffle مضمّنة في هذه الحزمة.
-
-## إضافة Ruffle
-1. نزّل إصدار Web من Ruffle من صفحة الإصدارات الرسمية: https://github.com/ruffle-rs/ruffle/releases
-2. استخرج ملفات Web وضع `ruffle.js` ومجلد/ملفات WASM المطلوبة داخل `app/src/main/assets/ruffle/`.
-3. افتح المشروع في Android Studio وابنه كتطبيق.
+- يختار المستخدم ملف SWF من الجهاز، وينسخه التطبيق إلى مساحة التخزين المؤقت الخاصة به.
+- تُحمّل واجهة Ruffle وملفات WASM المضمّنة محلياً، وتُقدّم إلى WebView من خلال عنوان محلي ثابت.
+- ملفات التطبيق الفعلية موجودة تحت `app/src/main/`. الملفات المكررة في جذر المستودع ليست مستخدمة في بناء تطبيق Android.
+- توافق الألعاب يعتمد على دعم Ruffle؛ بعض الألعاب أو الميزات قد لا تعمل.
 
 ## البناء
-- Android Gradle Plugin: 8.7.3
-- Gradle: 8.9
-- JDK: 17
+
+افتح المشروع في Android Studio باستخدام JDK 17 وGradle 8.9 أو شغّل مهمة `:app:assembleDebug` من تثبيت Gradle متوافق. يستخدم المشروع Android Gradle Plugin 8.7.3 وAndroid SDK 35.
+
+ملفات Ruffle المضمّنة في `app/src/main/assets/` مرخّصة بموجب MIT أو Apache-2.0؛ راجع ملفات الترخيص والمعلومات المرفقة مع الأصول عند تحديثها.
