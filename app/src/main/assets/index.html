@@ -3,38 +3,62 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlashBox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Flash Emulator</title>
 <style>
-body {
+* { box-sizing: border-box; }
+html, body {
+  width: 100%;
+  height: 100%;
   margin: 0;
+  overflow: hidden;
+}
+body {
   background: #10131c;
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
 }
-header {
-  padding: 20px;
-  font-size: 26px;
-  font-weight: bold;
-}
-#player {
-  margin: 12px;
-  min-height: 300px;
-  background: #080a10;
-  border: 1px solid #39445c;
-  border-radius: 12px;
+#stage {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+#hint { padding: 24px; color: #ddd; line-height: 1.7; }
+ruffle-player { width: 100%; height: 100%; }
 </style>
 </head>
 <body>
-<header>FlashBox</header>
-<div id="player">
-  <p>مرحباً بك في FlashBox<br>
-  مشغل ألعاب Flash قيد الإعداد</p>
+<div id="stage">
+  <div id="hint">مرحباً بك في Flash Emulator<br>اختر ملف SWF لبدء اللعب.</div>
 </div>
+<script src="ruffle.js"></script>
+<script>
+  let player = null;
+
+  window.loadSwfFromApp = async function () {
+    const stage = document.getElementById("stage");
+    const hint = document.getElementById("hint");
+    if (!window.RufflePlayer) {
+      hint.textContent = "تعذّر تحميل مشغل Ruffle.";
+      return;
+    }
+
+    try {
+      if (!player) {
+        player = window.RufflePlayer.newest().createPlayer();
+        player.style.width = "100%";
+        player.style.height = "100%";
+        stage.replaceChildren(player);
+      }
+      await player.ruffle().load(`${window.location.origin}/game.swf`);
+    } catch (error) {
+      stage.replaceChildren(hint);
+      hint.textContent = `تعذّر تشغيل اللعبة: ${error.message}`;
+    }
+  };
+</script>
 </body>
 </html>
